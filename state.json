@@ -471,7 +471,7 @@
       "fuel": "Hybryda",
       "id": "421303",
       "image": "https://panel.pewneauto.pl/media/thumbnails/98/98d8725a113a4dd56916f23fc2f7b91a__10228621.jpg",
-      "mileage_km": 41011,
+      "mileage_km": 41020,
       "price": 163900,
       "price_history": [
         [
@@ -823,11 +823,15 @@
       "id": "429591",
       "image": "https://panel.pewneauto.pl/media/thumbnails/66/66181f22a0dcbbd6e10a5ee1600ba593__10738748.jpg",
       "mileage_km": 122499,
-      "price": 135900,
+      "price": 134500,
       "price_history": [
         [
           "2026-11-04",
           135900
+        ],
+        [
+          "2026-11-28",
+          134500
         ]
       ],
       "station_id": 188,
@@ -999,11 +1003,15 @@
       "id": "430358",
       "image": "https://panel.pewneauto.pl/media/thumbnails/bf/bf5a41d8549c495493e759fb27d4c32c__11175971.jpg",
       "mileage_km": 108326,
-      "price": 138900,
+      "price": 135900,
       "price_history": [
         [
           "2026-11-27",
           138900
+        ],
+        [
+          "2026-11-28",
+          135900
         ]
       ],
       "station_id": 188,
@@ -1070,11 +1078,15 @@
       "id": "431243",
       "image": "https://panel.pewneauto.pl/media/thumbnails/6f/6fefa49546b988a1205b9728a7b3068a__10593953.jpg",
       "mileage_km": 75945,
-      "price": 171900,
+      "price": 164900,
       "price_history": [
         [
           "2026-11-22",
           171900
+        ],
+        [
+          "2026-11-28",
+          164900
         ]
       ],
       "station_id": 391,
