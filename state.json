@@ -158,7 +158,7 @@
       "id": "391311",
       "image": "https://panel.pewneauto.pl/media/thumbnails/d2/d2cb498a2a90347d092064d7b78d23e8__9145864.jpg",
       "mileage_km": 20046,
-      "price": 199900,
+      "price": 198900,
       "price_history": [
         [
           "2026-11-22",
@@ -167,6 +167,10 @@
         [
           "2026-11-26",
           199900
+        ],
+        [
+          "2026-12-01",
+          198900
         ]
       ],
       "station_id": 229,
@@ -300,11 +304,15 @@
       "id": "402692",
       "image": "https://panel.pewneauto.pl/media/thumbnails/07/07ba3be06eb5caf0792a5d59c3b13f02__9573389.jpg",
       "mileage_km": 28803,
-      "price": 199900,
+      "price": 196900,
       "price_history": [
         [
           "2026-11-22",
           199900
+        ],
+        [
+          "2026-12-01",
+          196900
         ]
       ],
       "station_id": 229,
@@ -1235,6 +1243,39 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/439882",
       "year": 2025
     },
+    "441971": {
+      "dealer": "Toyota Warszawa Włochy",
+      "details": {
+        "color": "Biały",
+        "drive": "4x4",
+        "first_registration": "18-11-2025",
+        "flags": [
+          "salon PL"
+        ],
+        "origin": "Polska",
+        "plate": "WY394FG",
+        "power": "306 KM",
+        "trim": "Style",
+        "upholstery": "Skórzana",
+        "vin": "JTMGBRFV00D285100"
+      },
+      "first_seen": "2026-12-01T20:20:23+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "441971",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/56/56d22036fa23461d92c27dab8807883e__11204308.jpg",
+      "mileage_km": 20250,
+      "price": 199999,
+      "price_history": [
+        [
+          "2026-12-01",
+          199999
+        ]
+      ],
+      "station_id": 204,
+      "title": "2.5 Plug-In Hybrid Style 4x4",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/441971",
+      "year": 2025
+    },
     "442225": {
       "dealer": "Toyota Warszawa Wola",
       "details": {
@@ -1368,6 +1409,41 @@
       "title": "2.5 Hybrid Comfort 4x4+Style",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/446288",
       "year": 2024
+    },
+    "447330": {
+      "dealer": "Toyota Warszawa Okęcie",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "19-08-2025",
+        "flags": [
+          "bezwypadkowy",
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WE2JX38",
+        "power": "306 KM",
+        "trim": "Style",
+        "upholstery": "-",
+        "vin": "JTMGBRFV60D263487"
+      },
+      "first_seen": "2026-12-01T20:20:23+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "447330",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/02/02ed9af73845aecb6f95d2894b9d60d8__11209156.jpg",
+      "mileage_km": 10745,
+      "price": 209900,
+      "price_history": [
+        [
+          "2026-12-01",
+          209900
+        ]
+      ],
+      "station_id": 180,
+      "title": "Toyota RAV4 2.5 Plug-In Hybrid Style 4x4 Dynamic Force 306 KM VAT 23%",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/447330",
+      "year": 2025
     },
     "448373": {
       "dealer": "Toyota Wilanów",
