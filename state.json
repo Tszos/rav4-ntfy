@@ -1348,7 +1348,7 @@
         ]
       ],
       "station_id": 223,
-      "title": "2.5 Hybrid Comfort 4x4+Style",
+      "title": "2.5 Hybrid Comfort 4x4 + Pakiet Style",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/446288",
       "year": 2024
     },
@@ -1455,6 +1455,40 @@
       "title": "2.5 Hybrid Executive 4x2, Salon PL, Gwarancja, Serwis ASO, F-Vat23%",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/451150",
       "year": 2023
+    },
+    "451597": {
+      "dealer": "Toyota Józefów",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "27-10-2025",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WE8JX86",
+        "power": "306 KM",
+        "trim": "GR Sport",
+        "upholstery": "Alcantara",
+        "vin": "JTMGBRFV70D267287"
+      },
+      "first_seen": "2026-12-03T19:11:31+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "451597",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/88/88988bc61086343156c1450162511f90__11240401.jpg",
+      "mileage_km": 17841,
+      "price": 202900,
+      "price_history": [
+        [
+          "2026-12-03",
+          202900
+        ]
+      ],
+      "station_id": 229,
+      "title": "RAV-4 2.5 Hybrid GR Sport 4x4 PHEV 306KM SalonPL FV23% Gwarancja !",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/451597",
+      "year": 2025
     }
   },
   "removed": [
