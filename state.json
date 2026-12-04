@@ -596,11 +596,15 @@
       "id": "424478",
       "image": "https://panel.pewneauto.pl/media/thumbnails/17/17e7aa7614e00c46375a62bbbb5a90ca__10436056.jpeg",
       "mileage_km": 49978,
-      "price": 159900,
+      "price": 156500,
       "price_history": [
         [
           "2026-11-04",
           159900
+        ],
+        [
+          "2026-12-04",
+          156500
         ]
       ],
       "station_id": 186,
@@ -630,11 +634,15 @@
       "id": "425941",
       "image": "https://panel.pewneauto.pl/media/thumbnails/99/9908e1d250b2a0201a4b3f579fa99d6d__10621227.jpg",
       "mileage_km": 55007,
-      "price": 157900,
+      "price": 154999,
       "price_history": [
         [
           "2026-11-04",
           157900
+        ],
+        [
+          "2026-12-04",
+          154999
         ]
       ],
       "station_id": 188,
@@ -951,11 +959,15 @@
       "id": "430291",
       "image": "https://panel.pewneauto.pl/media/thumbnails/75/75b2de76fe24494600601e9d4a3fc2c2__10640880.jpg",
       "mileage_km": 39880,
-      "price": 199900,
+      "price": 174500,
       "price_history": [
         [
           "2026-11-22",
           199900
+        ],
+        [
+          "2026-12-04",
+          174500
         ]
       ],
       "station_id": 391,
@@ -1060,7 +1072,7 @@
       "id": "431243",
       "image": "https://panel.pewneauto.pl/media/thumbnails/6f/6fefa49546b988a1205b9728a7b3068a__10593953.jpg",
       "mileage_km": 75945,
-      "price": 164900,
+      "price": 158500,
       "price_history": [
         [
           "2026-11-22",
@@ -1069,6 +1081,10 @@
         [
           "2026-11-28",
           164900
+        ],
+        [
+          "2026-12-04",
+          158500
         ]
       ],
       "station_id": 391,
@@ -1251,39 +1267,6 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/439882",
       "year": 2025
     },
-    "442225": {
-      "dealer": "Toyota Warszawa Wola",
-      "details": {
-        "color": "Czarny",
-        "drive": "4x4",
-        "first_registration": "28-05-2024",
-        "flags": [
-          "salon PL"
-        ],
-        "origin": "Polska",
-        "plate": "WY668EJ",
-        "power": "177 KM",
-        "trim": "Comfort+Style",
-        "upholstery": "Materiałowa",
-        "vin": "JTMR63FV70D123913"
-      },
-      "first_seen": "2026-11-22T22:47:37+01:00",
-      "fuel": "Hybryda",
-      "id": "442225",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/b0/b0209dc4227d18c207b71193a87d774d__11098193.jpg",
-      "mileage_km": 44278,
-      "price": 149999,
-      "price_history": [
-        [
-          "2026-11-22",
-          149999
-        ]
-      ],
-      "station_id": 181,
-      "title": "2.5 Hybrid Comfort 4x4+Style",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/442225",
-      "year": 2023
-    },
     "442529": {
       "dealer": "Toyota Warszawa Mościska Izabelin",
       "details": {
@@ -1420,6 +1403,42 @@
       "station_id": 315,
       "title": "2.5 Hybrid Executive 4x4 | Skyview/fv23%/gwarancja",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/448373",
+      "year": 2023
+    },
+    "450683": {
+      "dealer": "Toyota Warszawa Bielany",
+      "details": {
+        "color": "Srebrny",
+        "drive": "4x2",
+        "first_registration": "20-07-2023",
+        "flags": [
+          "bezwypadkowy",
+          "1. właściciel",
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "DWR7506N",
+        "power": "218 KM",
+        "trim": "Selection",
+        "upholstery": "-",
+        "vin": "JTM253FV70D519909"
+      },
+      "first_seen": "2026-12-04T10:41:57+01:00",
+      "fuel": "Hybryda",
+      "id": "450683",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/9e/9e9fb2347a7090d19d9110899beb61e6__11163386.png",
+      "mileage_km": 107467,
+      "price": 149900,
+      "price_history": [
+        [
+          "2026-12-04",
+          149900
+        ]
+      ],
+      "station_id": 184,
+      "title": "2.5 Hybrid Selection 4x2 FV23% / serwis aso / gwarancja",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/450683",
       "year": 2023
     },
     "451150": {
@@ -1608,6 +1627,15 @@
       "removed_at": "2026-12-02T17:08:47+01:00",
       "title": "2.5 Plug-In Hybrid GR Sport 4x4+Nawigacja Connected",
       "year": 2025
+    },
+    {
+      "dealer": "Toyota Warszawa Wola",
+      "first_seen": "2026-11-22T22:47:37+01:00",
+      "id": "442225",
+      "price": 149999,
+      "removed_at": "2026-12-04T10:41:57+01:00",
+      "title": "2.5 Hybrid Comfort 4x4+Style",
+      "year": 2023
     }
   ]
 }
