@@ -1128,6 +1128,39 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/431429",
       "year": 2024
     },
+    "436043": {
+      "dealer": "Toyota Warszawa Bemowo",
+      "details": {
+        "color": "Srebrny",
+        "drive": "4x2",
+        "first_registration": "03-08-2023",
+        "flags": [
+          "salon PL"
+        ],
+        "origin": "Polska",
+        "plate": "WI734NC",
+        "power": "177 KM",
+        "trim": "Comfort+Style",
+        "upholstery": "-",
+        "vin": "JTMW53FV40D044429"
+      },
+      "first_seen": "2026-12-07T23:53:53+01:00",
+      "fuel": "Hybryda",
+      "id": "436043",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/e4/e48cc6d48e36a86e555d7ef7150f38f0__11260732.jpg",
+      "mileage_km": 134263,
+      "price": 132500,
+      "price_history": [
+        [
+          "2026-12-07",
+          132500
+        ]
+      ],
+      "station_id": 391,
+      "title": "COMFORT_4x2|Style 2,5 Hybrid 218 KM",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/436043",
+      "year": 2023
+    },
     "436780": {
       "dealer": "Toyota Warszawa Wola",
       "details": {
@@ -1197,40 +1230,6 @@
       "station_id": 183,
       "title": "2.5 Hybrid Selection 4x4, 222KM, Gwarancja  FV23%",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/437346",
-      "year": 2024
-    },
-    "437384": {
-      "dealer": "Toyota Warszawa Marki",
-      "details": {
-        "color": "Biały",
-        "drive": "4x4",
-        "first_registration": "31-05-2024",
-        "flags": [
-          "salon PL",
-          "FV 23%"
-        ],
-        "origin": "Polska",
-        "plate": "WWY2927A",
-        "power": "177 KM",
-        "trim": "Executive",
-        "upholstery": "Skórzana",
-        "vin": "JTMD63FV90J050541"
-      },
-      "first_seen": "2026-11-04T19:21:57+00:00",
-      "fuel": "Hybryda",
-      "id": "437384",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/a0/a042fc4047fccb675488d8e1dbeb7d71__10852410.jpg",
-      "mileage_km": 32287,
-      "price": 176900,
-      "price_history": [
-        [
-          "2026-11-04",
-          176900
-        ]
-      ],
-      "station_id": 188,
-      "title": "2.5 Hybrid Executive 4x4.Salon Polska.Faktura Vat-marża.Gwarancja.",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/437384",
       "year": 2024
     },
     "439882": {
@@ -1370,39 +1369,38 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/447330",
       "year": 2025
     },
-    "448373": {
-      "dealer": "Toyota Wilanów",
+    "448877": {
+      "dealer": "Toyota Chodzeń Piaseczno",
       "details": {
-        "color": "Szary",
-        "drive": "4x4",
-        "first_registration": "09-10-2023",
+        "color": "Czarny",
+        "drive": "4x2",
+        "first_registration": "27-10-2023",
         "flags": [
-          "1. właściciel",
           "salon PL",
           "FV 23%"
         ],
         "origin": "Polska",
-        "plate": "DW1WL85",
-        "power": "222 KM",
-        "trim": "Executive",
-        "upholstery": "Skórzana",
-        "vin": "JTMD63FV40D097975"
+        "plate": "WE9Y330",
+        "power": "218 KM",
+        "trim": "Comfort+Style",
+        "upholstery": "-",
+        "vin": "JTMW53FV90J029703"
       },
-      "first_seen": "2026-12-01T03:08:30+01:00",
+      "first_seen": "2026-12-07T23:53:53+01:00",
       "fuel": "Hybryda",
-      "id": "448373",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/63/63a06ffa68936e13fd3eb2195c078052__11192865.png",
-      "mileage_km": 124889,
-      "price": 154900,
+      "id": "448877",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/e7/e7651d7b544869cf36311f162f8ba958__11270392.jpg",
+      "mileage_km": 132747,
+      "price": 112800,
       "price_history": [
         [
-          "2026-12-01",
-          154900
+          "2026-12-07",
+          112800
         ]
       ],
-      "station_id": 315,
-      "title": "2.5 Hybrid Executive 4x4 | Skyview/fv23%/gwarancja",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/448373",
+      "station_id": 183,
+      "title": "2.5 Hybrid  4x2 Comfort + Style 218KM FV23% Gwarancja",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/448877",
       "year": 2023
     },
     "450683": {
@@ -1440,6 +1438,39 @@
       "title": "2.5 Hybrid Selection 4x2 FV23% / serwis aso / gwarancja",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/450683",
       "year": 2023
+    },
+    "450984": {
+      "dealer": "Toyota Warszawa Włochy",
+      "details": {
+        "color": "Biały",
+        "drive": "4x4",
+        "first_registration": "22-07-2025",
+        "flags": [
+          "salon PL"
+        ],
+        "origin": "Polska",
+        "plate": "WY376FA",
+        "power": "306 KM",
+        "trim": "GR Sport",
+        "upholstery": "Skórzana",
+        "vin": "JTMGBRFV80D263250"
+      },
+      "first_seen": "2026-12-07T23:53:53+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "450984",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/57/575ca763bdda8ef85b190dbb737955bf__11262039.jpg",
+      "mileage_km": 55478,
+      "price": 194500,
+      "price_history": [
+        [
+          "2026-12-07",
+          194500
+        ]
+      ],
+      "station_id": 204,
+      "title": "2.5 Plug-In Hybrid GR Sport 4x4",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/450984",
+      "year": 2025
     },
     "451150": {
       "dealer": "Toyota Warszawa Mościska Izabelin",
@@ -1635,6 +1666,24 @@
       "price": 149999,
       "removed_at": "2026-12-04T10:41:57+01:00",
       "title": "2.5 Hybrid Comfort 4x4+Style",
+      "year": 2023
+    },
+    {
+      "dealer": "Toyota Warszawa Marki",
+      "first_seen": "2026-11-04T19:21:57+00:00",
+      "id": "437384",
+      "price": 176900,
+      "removed_at": "2026-12-07T23:53:53+01:00",
+      "title": "2.5 Hybrid Executive 4x4.Salon Polska.Faktura Vat-marża.Gwarancja.",
+      "year": 2024
+    },
+    {
+      "dealer": "Toyota Wilanów",
+      "first_seen": "2026-12-01T03:08:30+01:00",
+      "id": "448373",
+      "price": 154900,
+      "removed_at": "2026-12-07T23:53:53+01:00",
+      "title": "2.5 Hybrid Executive 4x4 | Skyview/fv23%/gwarancja",
       "year": 2023
     }
   ]
