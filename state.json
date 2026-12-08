@@ -232,7 +232,7 @@
       "id": "395647",
       "image": "https://panel.pewneauto.pl/media/thumbnails/49/4943a71ad8b917712bb4bc4f4d357be9__10521940.jpg",
       "mileage_km": 154638,
-      "price": 119900,
+      "price": 114900,
       "price_history": [
         [
           "2026-11-22",
@@ -241,50 +241,16 @@
         [
           "2026-11-28",
           119900
+        ],
+        [
+          "2026-12-08",
+          114900
         ]
       ],
       "station_id": 187,
       "title": "2.5 Hybrid 222KM Comfort 4x4",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/395647",
       "year": 2023
-    },
-    "400574": {
-      "dealer": "Toyota Warszawa Radość",
-      "details": {
-        "color": "Szary",
-        "drive": "4x4",
-        "first_registration": "22-05-2025",
-        "flags": [
-          "salon PL",
-          "FV 23%"
-        ],
-        "origin": "Polska",
-        "plate": "WT8885H",
-        "power": "306 KM",
-        "trim": "Selection",
-        "upholstery": "Półskórzana",
-        "vin": "JTMGBRFV10D247018"
-      },
-      "first_seen": "2026-11-22T22:47:37+01:00",
-      "fuel": "Hybryda Plug-in",
-      "id": "400574",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/d9/d92caf75b5f8475ef7502575d3538fb2__9569123.jpg",
-      "mileage_km": 27533,
-      "price": 197900,
-      "price_history": [
-        [
-          "2026-11-22",
-          199900
-        ],
-        [
-          "2026-12-02",
-          197900
-        ]
-      ],
-      "station_id": 189,
-      "title": "RAV4 Plug-in Hybrid | Selection | 4X4 | Salon Polska | FV23 | ASO |",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/400574",
-      "year": 2025
     },
     "402692": {
       "dealer": "Toyota Józefów",
@@ -347,11 +313,15 @@
       "id": "407680",
       "image": "https://panel.pewneauto.pl/media/thumbnails/12/1278fb3931cbbc32c78707126b3e7210__9938750.jpg",
       "mileage_km": 37088,
-      "price": 199900,
+      "price": 197900,
       "price_history": [
         [
           "2026-11-22",
           199900
+        ],
+        [
+          "2026-12-08",
+          197900
         ]
       ],
       "station_id": 315,
@@ -1301,39 +1271,6 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/442529",
       "year": 2023
     },
-    "446288": {
-      "dealer": "Toyota Professional Wesoła",
-      "details": {
-        "color": "Srebrny",
-        "drive": "4x4",
-        "first_registration": "23-05-2024",
-        "flags": [
-          "salon PL"
-        ],
-        "origin": "Polska",
-        "plate": "WY407EJ",
-        "power": "222 KM",
-        "trim": "Comfort+Style",
-        "upholstery": "Materiałowa",
-        "vin": "JTMR63FV40D133492"
-      },
-      "first_seen": "2026-11-24T01:53:12+01:00",
-      "fuel": "Hybryda",
-      "id": "446288",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/5c/5cacb65ecab254090ea4e5953284deda__11111801.jpg",
-      "mileage_km": 56854,
-      "price": 149999,
-      "price_history": [
-        [
-          "2026-11-24",
-          149999
-        ]
-      ],
-      "station_id": 223,
-      "title": "2.5 Hybrid Comfort 4x4 + Pakiet Style",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/446288",
-      "year": 2024
-    },
     "447330": {
       "dealer": "Toyota Warszawa Okęcie",
       "details": {
@@ -1685,6 +1622,24 @@
       "removed_at": "2026-12-07T23:53:53+01:00",
       "title": "2.5 Hybrid Executive 4x4 | Skyview/fv23%/gwarancja",
       "year": 2023
+    },
+    {
+      "dealer": "Toyota Warszawa Radość",
+      "first_seen": "2026-11-22T22:47:37+01:00",
+      "id": "400574",
+      "price": 197900,
+      "removed_at": "2026-12-08T21:30:30+01:00",
+      "title": "RAV4 Plug-in Hybrid | Selection | 4X4 | Salon Polska | FV23 | ASO |",
+      "year": 2025
+    },
+    {
+      "dealer": "Toyota Professional Wesoła",
+      "first_seen": "2026-11-24T01:53:12+01:00",
+      "id": "446288",
+      "price": 149999,
+      "removed_at": "2026-12-08T21:30:30+01:00",
+      "title": "2.5 Hybrid Comfort 4x4 + Pakiet Style",
+      "year": 2024
     }
   ]
 }
