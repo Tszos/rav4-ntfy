@@ -24,6 +24,38 @@
     391
   ],
   "heartbeat": "2026-12",
+  "highlander": {
+    "offers": {
+      "433148": {
+        "dealer": "Warszawa - Wola",
+        "details": {},
+        "first_seen": "2026-12-09T23:01:26+01:00",
+        "fuel": "Hybryda",
+        "id": "433148",
+        "image": "https://panel.pewneauto.pl/media/thumbnails/a0/a019fc47780de0a90ae33076159876ee__10814381.jpg",
+        "mileage_km": 132785,
+        "price": 179999,
+        "station_id": null,
+        "title": "Toyota Highlander Prestige, Salon PL, Serwis Aso, VatMarża",
+        "url": "https://pewneauto.pl/oferta/toyota-highlander/433148",
+        "year": 2023
+      },
+      "444076": {
+        "dealer": "Piaseczno o. ZGORZAŁA",
+        "details": {},
+        "first_seen": "2026-12-09T23:01:26+01:00",
+        "fuel": "Hybryda",
+        "id": "444076",
+        "image": "https://panel.pewneauto.pl/media/thumbnails/cb/cbefa59207d3d2e14e172376ce48ecad__11077265.jpg",
+        "mileage_km": 142970,
+        "price": 199800,
+        "station_id": null,
+        "title": "2.5 Hybrid Prestige 248 KM, Salon PL, ASO, Gwarancja, FV23%",
+        "url": "https://pewneauto.pl/oferta/toyota-highlander/444076",
+        "year": 2023
+      }
+    }
+  },
   "last_summary_at": "2026-12-06T18:53:44+01:00",
   "last_summary_week": "2026-W49",
   "new_rav4": {
