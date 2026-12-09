@@ -37,6 +37,11 @@ pierwszym skanie mają `"seeded": true` (nie wiadomo, kiedy się pojawiły) i ni
 „nowe / ile dni na stronie”. Wpisy niewidziane od 180 dni są usuwane. Po kilku tygodniach widać,
 jak często takie auta się pojawiają i jak szybko znikają.
 
+**Oferty daleko od Warszawy**: nowa oferta w poszukiwanej wersji z salonu spoza 22 obserwowanych
+daje osobne powiadomienie z **📍 DALEKO (miasto)** na początku tytułu i w pierwszej linii treści,
+z priorytetem 4 (niższym niż 5 dla takiej oferty w Warszawie). Przychodzi z opóźnieniem do 6 godzin
+(częstość skanu krajowego). Wyłączenie: `NOTIFY_FAR_TARGETS = False`.
+
 ## Konfiguracja (jednorazowo, ~5 minut)
 
 1. Zainstaluj na telefonie darmową aplikację **ntfy** (Android: Google Play / F-Droid, iPhone: App Store).

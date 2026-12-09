@@ -72,6 +72,10 @@ MIN_COMPARABLES = 4
 # wpisy niewidziane dłużej niż NATIONAL_LOG_KEEP_DAYS są usuwane.
 NATIONAL_SCAN_HOURS = 6
 NATIONAL_LOG_KEEP_DAYS = 180
+# Powiadomienie o nowej ofercie w poszukiwanej wersji spoza salonów z DEALERS (📍 DALEKO w tytule).
+# Priorytet 4 – niższy niż 5 dla poszukiwanej wersji w Warszawie. Opóźnienie do NATIONAL_SCAN_HOURS.
+NOTIFY_FAR_TARGETS = True
+FAR_TARGET_PRIORITY = 4
 
 # --- Cotygodniowe podsumowanie ---------------------------------------------
 SUMMARY_WEEKDAY = 6  # 0 = poniedziałek ... 6 = niedziela

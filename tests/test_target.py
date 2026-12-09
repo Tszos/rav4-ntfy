@@ -121,8 +121,10 @@ def test_light_upholstery_flagged_in_title_not_filtered(monkeypatch):
 
 # --- dziennik krajowy -----------------------------------------------------
 
-def _scan(monkeypatch, tmp_path, market, at, details=None, fetched=None):
+def _scan(monkeypatch, tmp_path, market, at, details=None, fetched=None, sent=None, state=None):
     monkeypatch.setattr(config, "NATIONAL_LOG_FILE", str(tmp_path / "national_log.json"))
+    monkeypatch.setattr(main.notify, "send",
+                        lambda title, msg, **kw: (sent if sent is not None else []).append((title, msg, kw)))
     monkeypatch.setattr(main, "now", lambda: at)
 
     def get_details(ctx, o, prev):
@@ -132,7 +134,7 @@ def _scan(monkeypatch, tmp_path, market, at, details=None, fetched=None):
     monkeypatch.setattr(main, "get_details", get_details)
     ctx = main.Context(None)
     ctx._market = market
-    main.check_national(ctx, {})
+    main.check_national(ctx, state or {})
     return json.loads((tmp_path / "national_log.json").read_text())
 
 
@@ -191,3 +193,34 @@ def test_national_scan_failure_raises(monkeypatch, tmp_path):
     with pytest.raises(RuntimeError):
         main.check_national(main.Context(None), {})
     assert not (tmp_path / "national_log.json").exists()
+
+
+def test_far_target_alert(monkeypatch, tmp_path):
+    t0 = main.now().replace(microsecond=0)
+    sent = []
+    old = _offer(10, "Executive 4x4", dealer="Poznań")
+    _scan(monkeypatch, tmp_path, [old], t0, sent=sent)
+    assert sent == []  # pierwszy skan: tylko zapis, bez powiadomień
+
+    far = _offer(20, "EXECUTIVE_4X4 2,5 Hybrid", dealer="Leszno", price=154_900)
+    local = _offer(21, "Executive 4x4", station=184)  # Bielany – już zgłoszone przez check_used
+    state = {"offers": {"21": local.to_dict()}}
+    details = {"20": {"vin": "JTM123", "upholstery": "-"}}
+    _scan(monkeypatch, tmp_path, [old, far, local], t0 + timedelta(hours=7), details, sent=sent, state=state)
+    (title, msg, kw), = sent
+    assert title.startswith("📍 DALEKO (Leszno) · 🎯 EXECUTIVE 4x4 · Nowy RAV4: 154 900 zł")
+    assert msg.startswith("📍 DALEKO OD WARSZAWY – salon: Leszno")
+    assert "tapicerka: nieznana – sprawdź" in msg
+    assert kw["priority"] == config.FAR_TARGET_PRIORITY < 5 and kw["tags"][0] == "round_pushpin"
+
+    _scan(monkeypatch, tmp_path, [old, far, local], t0 + timedelta(hours=14), details, sent=sent, state=state)
+    assert len(sent) == 1  # bez powtórek
+
+
+def test_far_target_alert_can_be_disabled(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "NOTIFY_FAR_TARGETS", False)
+    t0 = main.now().replace(microsecond=0)
+    sent = []
+    _scan(monkeypatch, tmp_path, [], t0, sent=sent)
+    _scan(monkeypatch, tmp_path, [_offer(20, "Executive 4x4", dealer="Leszno")], t0 + timedelta(hours=7), sent=sent)
+    assert sent == []

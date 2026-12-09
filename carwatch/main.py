@@ -325,6 +325,7 @@ def check_national(ctx: Context, state: dict) -> None:
     Wpis: first_seen, last_seen, first_price, price, year, km, dealer, drive, title, url;
     "seeded" = był już na stronie przy pierwszym skanie (nie wiadomo, kiedy się pojawił).
     "skipped" = oferty z wersją w tytule, ale innym napędem (szczegóły pobrane raz).
+    Nowa oferta spoza obserwowanych salonów warszawskich -> powiadomienie z 📍 DALEKO.
     """
     log = load_state(config.NATIONAL_LOG_FILE)
     t = now()
@@ -340,6 +341,7 @@ def check_national(ctx: Context, state: dict) -> None:
     log.setdefault("since", stamp)
     entries: dict = log.setdefault("offers", {})
     skipped: dict = log.setdefault("skipped", {})
+    warsaw = state.get("offers", {})  # check_used działa wcześniej i zna oferty z Warszawy
     for o in market:
         rec = entries.get(o.id)
         if rec is None:
@@ -349,7 +351,8 @@ def check_national(ctx: Context, state: dict) -> None:
                 skipped[o.id] = stamp
                 continue
             # napęd z tytułu; gdy go brak – ze strony oferty (jedno zapytanie na nową ofertę)
-            details = {} if title_drive(o.title) else get_details(ctx, o, None)
+            fetched = not title_drive(o.title)
+            details = get_details(ctx, o, None) if fetched else {}
             if not target_label(o, details):
                 skipped[o.id] = stamp
                 continue
@@ -357,6 +360,8 @@ def check_national(ctx: Context, state: dict) -> None:
                                    "drive": details.get("drive") or title_drive(o.title)}
             if first_scan:
                 rec["seeded"] = True
+            elif config.NOTIFY_FAR_TARGETS and o.id not in warsaw:
+                notify_far(ctx, o, details if fetched else get_details(ctx, o, None))
         rec.update(last_seen=stamp, price=o.price, year=o.year, km=o.mileage_km,
                    dealer=o.dealer, title=o.title, url=o.url)
     cutoff = t - timedelta(days=config.NATIONAL_LOG_KEEP_DAYS)
@@ -366,6 +371,19 @@ def check_national(ctx: Context, state: dict) -> None:
     save_state(config.NATIONAL_LOG_FILE, log)
     current = sum(r["last_seen"] == stamp for r in log["offers"].values())
     print(f"Dziennik krajowy: {current} ofert {target_name()} teraz, {len(log['offers'])} w dzienniku")
+
+
+def notify_far(ctx: Context, o: Offer, details: dict) -> None:
+    """Poszukiwana wersja daleko od Warszawy: wyraźnie oznaczona, priorytet niższy niż w Warszawie.
+    details: pełne szczegóły ze strony oferty (tapicerka, VIN)."""
+    cmp = ctx.compare(o, details)
+    pct = f" ({fmt_pct(cmp)})" if cmp else ""
+    where = o.dealer or "?"
+    body = f"📍 DALEKO OD WARSZAWY – salon: {where}\n" + describe(o, details, cmp)
+    notify.send(f"📍 DALEKO ({where}) · 🎯 {target_label(o, details)} · Nowy RAV4: {fmt_price(o.price)}{pct}"
+                f"{light_suffix(details)}", body, url=o.url, image=o.image,
+                priority=config.FAR_TARGET_PRIORITY, tags=["round_pushpin", "dart"],
+                extra_actions=[("Historia pojazdu", HISTORY_URL)] if details.get("vin") else None)
 
 
 def national_summary() -> list[str]:
