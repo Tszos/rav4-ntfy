@@ -20,6 +20,10 @@ Powiadomienia na telefon o:
      w programie Toyota Pewne Auto i różnicę w %,
    - dane do sprawdzenia auta na [historiapojazdu.gov.pl](https://historiapojazdu.gov.pl/)
      (nr rejestracyjny, VIN, data 1. rejestracji),
+   Dodatkowo **🚙 Toyota Highlander** z całej Polski (pewneauto.pl): rocznik **od 2023**, cena
+   **do 200 000 zł** – powiadomienie o każdej nowej ofercie (priorytet 5, z VIN do historiapojazdu.gov.pl)
+   i o obniżce (priorytet 4). Pierwsze uruchomienie wysyła listę obecnych ofert. Oferta bez ceny nie
+   pasuje. Ustawienia: `HIGHLANDER_*` i `WATCH_HIGHLANDER` w `carwatch/config.py`.
 2. **promocji na nowego RAV4** – gdy cena bazowa „od …” na
    [toyota.pl/nowe-samochody/rav4](https://www.toyota.pl/nowe-samochody/rav4) spadnie poniżej **175 000 zł**.
 
