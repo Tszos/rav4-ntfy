@@ -77,6 +77,14 @@ NATIONAL_LOG_KEEP_DAYS = 180
 NOTIFY_FAR_TARGETS = True
 FAR_TARGET_PRIORITY = 4
 
+# --- Toyota Highlander (cała Polska, Toyota Pewne Auto) --------------------
+# Powiadomienie o każdej nowej ofercie w roczniku i budżecie oraz o obniżkach ceny.
+# Oferta bez ceny (np. cesja) nie pasuje; gdy cena się pojawi i zmieści w budżecie – przyjdzie jako nowa.
+WATCH_HIGHLANDER = True
+HIGHLANDER_LISTING_PATH = "/oferty/brand/toyota/model/highlander"
+HIGHLANDER_MIN_YEAR = 2023
+HIGHLANDER_MAX_PRICE = 200_000  # zł
+
 # --- Cotygodniowe podsumowanie ---------------------------------------------
 SUMMARY_WEEKDAY = 6  # 0 = poniedziałek ... 6 = niedziela
 SUMMARY_HOUR = 18    # od tej godziny (czas polski) wysyłane jest podsumowanie

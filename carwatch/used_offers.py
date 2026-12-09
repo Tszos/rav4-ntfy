@@ -72,9 +72,10 @@ def matches(offer: Offer) -> bool:
 
 
 def fetch_listing(session: requests.Session, base_url: str, params: dict, dealer: str,
-                  max_pages: int = config.MAX_PAGES) -> list[Offer]:
-    """Wszystkie strony listingu RAV4 dla podanych filtrów (bez filtrowania lokalnego)."""
-    url = base_url + config.USED_LISTING_PATH
+                  max_pages: int = config.MAX_PAGES,
+                  path: str = config.USED_LISTING_PATH) -> list[Offer]:
+    """Wszystkie strony listingu (domyślnie RAV4) dla podanych filtrów (bez filtrowania lokalnego)."""
+    url = base_url + path
     found: dict[str, Offer] = {}
     for page in range(1, max_pages + 1):
         query = dict(params)
@@ -125,3 +126,20 @@ def fetch_market(session: requests.Session) -> list[Offer]:
         offers.extend(fetch_listing(session, config.MARKET_BASE_URL, params, "",
                                     config.MARKET_MAX_PAGES))
     return [o for o in offers if matches(o)]
+
+
+def highlander_matches(offer: Offer) -> bool:
+    return (offer.year is not None and offer.year >= config.HIGHLANDER_MIN_YEAR
+            and offer.price is not None and offer.price <= config.HIGHLANDER_MAX_PRICE)
+
+
+def fetch_highlanders(session: requests.Session) -> list[Offer]:
+    """Highlandery z całej Polski (Toyota Pewne Auto) mieszczące się w roczniku i budżecie."""
+    params = {"year-from": config.HIGHLANDER_MIN_YEAR}
+    offers = fetch_listing(session, config.USED_BASE_URL, params, "", config.MARKET_MAX_PAGES,
+                           path=config.HIGHLANDER_LISTING_PATH)
+    return [o for o in offers if highlander_matches(o)]
+
+
+def highlander_listing_url() -> str:
+    return f"{config.USED_BASE_URL}{config.HIGHLANDER_LISTING_PATH}?year-from={config.HIGHLANDER_MIN_YEAR}"

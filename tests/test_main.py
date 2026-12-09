@@ -52,3 +52,40 @@ def test_favorite_from_legacy_record():
     o = Offer("1", "Toyota Warszawa Żerań", "", 2023, 1, "Hybryda", 1, "", None)
     assert main.favorite(o) == "ŻERAŃ"
     assert main.favorite(_offer(2, 188)) is None
+
+
+def _hl(i, price, year=2023):
+    return Offer(str(i), "PIASECZNO", "2.5 Hybrid Prestige", year, 100_000, "Hybryda", price,
+                 f"https://pewneauto.pl/oferta/toyota-highlander/{i}", None)
+
+
+def _run_hl(monkeypatch, state, offers):
+    sent = []
+    monkeypatch.setattr(main, "fetch_highlanders", lambda session: offers)
+    monkeypatch.setattr(main, "get_details", lambda ctx, o, prev: {"vin": "JTEXXX"})
+    monkeypatch.setattr(main.notify, "send", lambda title, msg, **kw: sent.append((title, msg, kw)))
+    main.check_highlander(main.Context(None), state)
+    return sent
+
+
+def test_highlander_first_run_summary_then_new_and_drop(monkeypatch):
+    state = {}
+    sent = _run_hl(monkeypatch, state, [_hl(1, 199_800)])
+    assert [t for t, _, _ in sent] == ["🚙 Obserwuję Highlandera – obecnie 1 ofert"]
+    assert "199 800 zł" in sent[0][1]
+
+    sent = _run_hl(monkeypatch, state, [_hl(1, 189_000), _hl(2, 180_000)])
+    titles = sorted(t for t, _, _ in sent)
+    assert titles == ["🚙 Nowy Highlander: 180 000 zł",
+                      "🚙 Obniżka Highlandera: 199 800 zł → 189 000 zł"]
+    assert state["highlander"]["offers"]["2"]["details"] == {"vin": "JTEXXX"}
+
+    assert _run_hl(monkeypatch, state, [_hl(1, 189_000), _hl(2, 180_000)]) == []
+
+
+def test_highlander_filter():
+    from carwatch.used_offers import highlander_matches
+    assert highlander_matches(_hl(1, 200_000))
+    assert not highlander_matches(_hl(1, 200_001))
+    assert not highlander_matches(_hl(1, 150_000, year=2022))
+    assert not highlander_matches(_hl(1, None))

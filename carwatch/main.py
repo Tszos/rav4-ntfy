@@ -14,7 +14,8 @@ from carwatch.details import fetch_details, upholstery_color
 from carwatch.net import RetrySession
 from carwatch.market import MarketComparison, compare, fmt_pct, title_drive
 from carwatch.new_price import fetch_base_price
-from carwatch.used_offers import Offer, fetch_all, fetch_market, listing_url
+from carwatch.used_offers import (Offer, fetch_all, fetch_highlanders, fetch_market,
+                                  highlander_listing_url, listing_url)
 
 TZ = ZoneInfo(config.TIMEZONE)
 HISTORY_URL = "https://historiapojazdu.gov.pl/"
@@ -420,6 +421,52 @@ def maybe_send_summary(ctx: Context, state: dict) -> None:
     state["last_summary_at"] = t.isoformat(timespec="seconds")
 
 
+def describe_highlander(o: Offer, details: dict) -> str:
+    variant = " ".join(x for x in (details.get("trim"), details.get("drive")) if x)
+    lines = [f"{o.year} · {fmt_km(o.mileage_km)} · {o.fuel}" + (f" · {variant}" if variant else ""),
+             o.title, o.dealer or "salon ?"]
+    if details.get("vin"):
+        lines.append("Do historiapojazdu.gov.pl: "
+                     f"{details.get('plate', '?')} · VIN {details['vin']} · "
+                     f"1. rej. {details.get('first_registration', '?')}")
+    return "\n".join(lines)
+
+
+def check_highlander(ctx: Context, state: dict) -> None:
+    """Highlander od HIGHLANDER_MIN_YEAR do HIGHLANDER_MAX_PRICE z całej Polski (state["highlander"])."""
+    if not config.WATCH_HIGHLANDER:
+        return
+    offers = fetch_highlanders(ctx.session)
+    hl = state.get("highlander")
+    first_run = hl is None
+    known: dict = (hl or {}).get("offers", {})
+    stamp = now().isoformat(timespec="seconds")
+    records = {}
+    for o in offers:
+        prev = known.get(o.id)
+        details = (prev or {}).get("details") or {}
+        if prev is None and not first_run:
+            details = get_details(ctx, o, None)
+            notify.send(f"🚙 Nowy Highlander: {fmt_price(o.price)}", describe_highlander(o, details),
+                        url=o.url, image=o.image, priority=5, tags=["blue_car"],
+                        extra_actions=[("Historia pojazdu", HISTORY_URL)] if details.get("vin") else None)
+        elif prev and o.price and prev.get("price") and o.price < prev["price"]:
+            notify.send(f"🚙 Obniżka Highlandera: {fmt_price(prev['price'])} → {fmt_price(o.price)}",
+                        describe_highlander(o, details), url=o.url, image=o.image, priority=4,
+                        tags=["blue_car", "chart_with_downwards_trend"])
+        records[o.id] = {**o.to_dict(), "first_seen": (prev or {}).get("first_seen", stamp),
+                         "details": details}
+    if first_run:
+        lines = "\n".join(f"• {o.year} {fmt_price(o.price)} · {fmt_km(o.mileage_km)} – {o.dealer or '?'}"
+                          for o in sorted(offers, key=lambda o: o.price or 0))
+        notify.send(f"🚙 Obserwuję Highlandera – obecnie {len(offers)} ofert",
+                    (f"Rocznik od {config.HIGHLANDER_MIN_YEAR}, do {fmt_price(config.HIGHLANDER_MAX_PRICE)}, "
+                     "cała Polska (Toyota Pewne Auto).\n" + (lines or "Brak ofert spełniających kryteria.")),
+                    url=highlander_listing_url(), priority=3, tags=["blue_car"])
+    state["highlander"] = {"offers": records}
+    print(f"Highlander: {len(offers)} ofert w budżecie")
+
+
 def check_new_price(ctx: Context, state: dict) -> None:
     price = fetch_base_price(ctx.session)
     if price is None:
@@ -457,7 +504,7 @@ def main() -> int:
     persistent = []
     with RetrySession() as session:
         ctx = Context(session)
-        for check in (check_used, check_national, check_new_price, maybe_send_summary):
+        for check in (check_used, check_national, check_highlander, check_new_price, maybe_send_summary):
             name = check.__name__
             try:
                 check(ctx, state)
