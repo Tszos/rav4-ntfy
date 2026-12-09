@@ -18,6 +18,14 @@ def test_parse_listing():
     assert o.fuel.startswith("Hybryda")
 
 
+def test_parse_listing_market_dealer_from_box():
+    html = ('<div class="o-bx" offer-id="1"><div class="o-bx__title"><a href="/oferta/toyota-rav4/1"></a>'
+            '<span>EXECUTIVE_4X4</span></div><div class="o-bx__info"><b>Żerań</b><ul><li><span>2024</span>'
+            '</li></ul></div></div>')
+    assert parse_listing(html, "")[0].dealer == "Żerań"
+    assert parse_listing(html, "Toyota Warszawa Żerań")[0].dealer == "Toyota Warszawa Żerań"
+
+
 def test_parse_base_price_json():
     html = ('"productModelPage":"https://www.toyota.pl/nowe-samochody/rav4","productModelTitle":"x",'
             '"promoCardDetails":"Od \\u003cstrong\\u003e181 600 zł\\u003c/strong\\u003e"')

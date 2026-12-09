@@ -17,6 +17,27 @@ _TECH_FIELDS = {
     "Kraj pochodzenia": "origin",
 }
 
+# Strona oferty podaje najwyżej materiał tapicerki ("Skórzana" albo "-"), nigdy kolor.
+# Kolor bywa tylko w polu tapicerki lub w opisie dilera, obok słów o wnętrzu.
+_LIGHT = re.compile(r"\b(jasn|be[żz]ow|krem|ecru|light)", re.I)
+_DARK = re.compile(r"\b(czarn|ciemn|black|dark)", re.I)
+_INTERIOR = re.compile(r"tapicer|skór|alcantar|wnętrz|fotel|siedze|podsufit", re.I)
+
+
+def upholstery_color(text: str | None, near_interior: bool = True) -> str | None:
+    """"jasna" / "ciemna" / None. near_interior: kolor musi stać do ~30 znaków od słowa o wnętrzu
+    (opis dilera mówi też o kolorze nadwozia czy "przyciemnianych szybach")."""
+    text = text or ""
+    windows = [text]
+    if near_interior:  # okno w obrębie jednego zdania / punktu listy
+        windows = [part[max(0, m.start() - 30):m.end() + 30]
+                   for part in re.split(r"[.!?;|\n✅•]+", text) for m in _INTERIOR.finditer(part)]
+    for pattern, label in ((_LIGHT, "jasna"), (_DARK, "ciemna")):
+        if any(pattern.search(w) for w in windows):
+            return label
+    return None
+
+
 _TRIMS = ["GR Sport", "Executive", "Selection", "Adventure", "Prestige", "Comfort", "Style", "Active"]
 
 
@@ -52,6 +73,11 @@ def parse_details(html: str) -> dict:
         if m:
             out["drive"] = "4x4" if (m.group(1) == "4" or m.group(2) == "awd") else "4x2"
             break
+
+    color = (upholstery_color(out.get("upholstery"), near_interior=False)
+             or upholstery_color(" ".join([headline.get_text(" ", strip=True) if headline else "", desc_text])))
+    if color:
+        out["upholstery_color"] = color
 
     low = " ".join(sources + [desc_text.lower()])
     flags = []

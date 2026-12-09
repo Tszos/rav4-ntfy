@@ -5,8 +5,17 @@ Powiadomienia na telefon o:
 1. **nowych ofertach używanych Toyot RAV4** na [pewneauto.pl](https://pewneauto.pl/) w **22 salonach
    Toyota i Lexus w Warszawie i okolicach** (do ~35 km od centrum) – tylko hybrydy,
    rocznik **od 2023** (dodatkowo: o obniżce ceny już obserwowanej oferty). Powiadomienie zawiera:
-   - **⭐ ŻERAŃ** w tytule i najwyższy priorytet dla ofert z salonu Żerań (znajomy mechanik),
-   - wersję i napęd, kolor, tapicerkę, oznaczenia (bezwypadkowy, salon PL, FV 23%),
+   - **🎯 EXECUTIVE 4x4** w tytule i najwyższy priorytet (5) dla poszukiwanej wersji – rozpoznawanej
+     po wersji i napędzie ze strony oferty lub z tytułu („EXECUTIVE_4X4”, „Executive AWD”…); gdy napędu
+     nie da się ustalić, oferta też jest oznaczona („EXECUTIVE 4x4?”), żeby jej nie przegapić,
+   - **⭐ ŻERAŃ** w tytule dla ofert z salonu Żerań (znajomy mechanik); oba znaczniki mogą wystąpić razem,
+   - priorytety: poszukiwana wersja 5, nowa oferta z Żerania 5, inna nowa oferta 4; obniżka ceny:
+     poszukiwana wersja 5, Żerań 4, pozostałe 3,
+   - wersję i napęd, kolor, oznaczenia (bezwypadkowy, salon PL, FV 23%),
+   - **tapicerkę**: oferty z jasną tapicerką (jasna/beżowa/kremowa w polu „Tapicerka” lub w opisie,
+     obok słów o wnętrzu) mają **⚠️ jasna tapicerka** w tytule – nie są odrzucane. Strona oferty podaje
+     zwykle tylko materiał („Skórzana”) albo „-”, nigdy kolor, więc najczęściej zobaczysz
+     „tapicerka: nieznana – sprawdź” lub „kolor nieznany – sprawdź zdjęcia”,
    - **porównanie z rynkiem** – medianę cen podobnych RAV4 (rocznik, przebieg, napęd) z całej Polski
      w programie Toyota Pewne Auto i różnicę w %,
    - dane do sprawdzenia auta na [historiapojazdu.gov.pl](https://historiapojazdu.gov.pl/)
@@ -15,10 +24,18 @@ Powiadomienia na telefon o:
    [toyota.pl/nowe-samochody/rav4](https://www.toyota.pl/nowe-samochody/rav4) spadnie poniżej **175 000 zł**.
 
 3. **podsumowaniu tygodnia** (niedziela po 18:00) – wszystkie obserwowane oferty od najlepszej
-   względem rynku, z liczbą dni na stronie, historią obniżek oraz listą aut, które zniknęły
-   (sprzedane/zdjęte). Ręcznie: **Actions → RAV4 watch → Run workflow → „Wyślij teraz podsumowanie”**.
+   względem rynku (🎯 poszukiwana wersja na górze), z liczbą dni na stronie, historią obniżek oraz
+   listą aut, które zniknęły (sprzedane/zdjęte). Na początku statystyka z dziennika krajowego (niżej). Ręcznie: **Actions → RAV4 watch → Run workflow → „Wyślij teraz podsumowanie”**.
 
 Skrypt uruchamia się co godzinę w GitHub Actions i zapisuje znane oferty w `state.json`.
+
+**Dziennik krajowy** (`national_log.json`): co najmniej co 6 godzin skrypt przegląda wszystkie
+hybrydowe RAV4 od 2023 w programie Toyota Pewne Auto w całej Polsce i zapisuje każdą ofertę
+w poszukiwanej wersji (wersja z tytułu oferty; napęd z tytułu, a gdy go brak – ze strony oferty):
+`first_seen`, `last_seen`, cenę pierwszą i obecną, rocznik, przebieg, salon. Oferty widoczne przy
+pierwszym skanie mają `"seeded": true` (nie wiadomo, kiedy się pojawiły) i nie wchodzą do statystyki
+„nowe / ile dni na stronie”. Wpisy niewidziane od 180 dni są usuwane. Po kilku tygodniach widać,
+jak często takie auta się pojawiają i jak szybko znikają.
 
 ## Konfiguracja (jednorazowo, ~5 minut)
 
@@ -36,10 +53,12 @@ Opcjonalnie zamiast/obok ntfy: Telegram – sekrety `TELEGRAM_BOT_TOKEN` i `TELE
 
 ## Zmiana kryteriów
 
-Wszystko w `carwatch/config.py`: salony (`DEALERS`, „station-id” z pewneauto.pl; ID i współrzędne salonów są w danych strony
+Wszystko w `carwatch/config.py`: poszukiwana wersja (`TARGET_TRIMS`, `TARGET_DRIVES`; pusty
+`TARGET_DRIVES` = dowolny napęd), salony (`DEALERS`, „station-id” z pewneauto.pl; ID i współrzędne salonów są w danych strony
 [znajdz-dilera](https://pewneauto.pl/znajdz-dilera)), wyróżnione salony (`FAVORITE_DEALERS`), minimalny rocznik,
 rodzaje napędu (domyślnie hybryda i hybryda plug-in), próg ceny nowego RAV4, powiadomienia o obniżkach,
-dzień i godzina podsumowania tygodnia.
+dzień i godzina podsumowania tygodnia, częstość skanu i czas przechowywania dziennika krajowego
+(`NATIONAL_SCAN_HOURS`, `NATIONAL_LOG_KEEP_DAYS`).
 
 ## Uruchomienie lokalne
 

@@ -44,7 +44,7 @@ def test_zeran_price_drop_is_highlighted(monkeypatch):
     sent = _run(monkeypatch, state, [_offer(7, 186, 150_000)])
     (title, msg, kw), = sent
     assert title.startswith("⭐ ŻERAŃ · Obniżka")
-    assert kw["priority"] == 5 and "star" in kw["tags"]
+    assert kw["priority"] == 4 and "star" in kw["tags"]  # 5 tylko dla poszukiwanej wersji
     assert "ulubiony salon" in msg
 
 

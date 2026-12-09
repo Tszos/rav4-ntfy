@@ -46,10 +46,11 @@ def parse_listing(html: str, dealer: str, base_url: str = config.USED_BASE_URL) 
         fuel_el = box.select_one(".o-bx__info [class*=color-]")
         price_el = box.select_one(".retail-price strong")
         img = box.select_one(".o-bx__gallery img")
+        place = box.select_one(".o-bx__info b")  # krótka nazwa salonu, np. "Żerań"
         offers.append(
             Offer(
                 id=box["offer-id"],
-                dealer=dealer,
+                dealer=dealer or (place.get_text(" ", strip=True) if place else ""),
                 title=(subtitle.get_text(" ", strip=True) if subtitle else "Toyota RAV4"),
                 year=year,
                 mileage_km=mileage,

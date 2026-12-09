@@ -46,6 +46,12 @@ DEALERS = {
 # priorytet). Żerań – znajomy mechanik może sprawdzić auto na miejscu.
 FAVORITE_DEALERS = {186: "ŻERAŃ", 13: "ŻERAŃ (Lexus)"}
 
+# Poszukiwana wersja: takie oferty mają 🎯 w tytule i najwyższy priorytet, są pierwsze
+# w podsumowaniu i trafiają do krajowego dziennika (NATIONAL_LOG_FILE). Wersja z
+# details.trim lub tytułu oferty, napęd z details.drive lub tytułu (wielkość liter bez znaczenia).
+TARGET_TRIMS = {"Executive"}
+TARGET_DRIVES = {"4x4"}
+
 MIN_YEAR = 2023
 # Rodzaje napędu z karty oferty. Usuń "Hybryda Plug-in", jeśli interesują
 # Cię wyłącznie zwykłe hybrydy.
@@ -62,6 +68,10 @@ MARKET_BASE_URL = "https://pewneauto.pl"
 MARKET_FUEL_PARAMS = {"Hybryda": "hybrid", "Hybryda Plug-in": "hybrid-plug-in"}
 MARKET_MAX_PAGES = 15
 MIN_COMPARABLES = 4
+# Krajowy dziennik ofert w poszukiwanej wersji: rynek skanowany co najmniej co tyle godzin,
+# wpisy niewidziane dłużej niż NATIONAL_LOG_KEEP_DAYS są usuwane.
+NATIONAL_SCAN_HOURS = 6
+NATIONAL_LOG_KEEP_DAYS = 180
 
 # --- Cotygodniowe podsumowanie ---------------------------------------------
 SUMMARY_WEEKDAY = 6  # 0 = poniedziałek ... 6 = niedziela
@@ -77,3 +87,4 @@ FAIL_AFTER = 3
 
 # --- Pliki ----------------------------------------------------------------
 STATE_FILE = "state.json"
+NATIONAL_LOG_FILE = "national_log.json"

@@ -43,10 +43,11 @@ jobs:
       - name: Zapisz stan
         if: always()
         run: |
-          if [ -n "$(git status --porcelain state.json)" ]; then
+          if [ -n "$(git status --porcelain state.json national_log.json)" ]; then
             git config user.name "rav4-watch-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state.json
+            [ -f national_log.json ] && git add national_log.json
             git commit -m "Aktualizacja stanu ofert RAV4"
             git push
           fi

@@ -8,6 +8,7 @@ def test_fails_only_after_consecutive_errors(monkeypatch, tmp_path):
     monkeypatch.setattr(config, "STATE_FILE", str(state_file))
     monkeypatch.setattr(config, "FAIL_AFTER", 3)
     monkeypatch.setattr(main, "check_used", lambda ctx, st: None)
+    monkeypatch.setattr(main, "check_national", lambda ctx, st: None)
     monkeypatch.setattr(main, "maybe_send_summary", lambda ctx, st: None)
 
     def check_new_price(ctx, st):  # nazwa ma znaczenie: licznik jest po __name__

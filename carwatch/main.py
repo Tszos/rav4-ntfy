@@ -3,15 +3,16 @@
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
+from statistics import median
 from zoneinfo import ZoneInfo
 
 import requests
 
 from carwatch import config, notify
-from carwatch.details import fetch_details
+from carwatch.details import fetch_details, upholstery_color
 from carwatch.net import RetrySession
-from carwatch.market import MarketComparison, compare, fmt_pct
+from carwatch.market import MarketComparison, compare, fmt_pct, title_drive
 from carwatch.new_price import fetch_base_price
 from carwatch.used_offers import Offer, fetch_all, fetch_market, listing_url
 
@@ -55,12 +56,71 @@ def star(o: Offer) -> str:
     return f"⭐ {fav} · " if fav else ""
 
 
+def _norm(text: str | None) -> str:
+    return (text or "").lower().replace("_", " ")
+
+
+def title_has_target_trim(title: str | None) -> bool:
+    return any(t.lower() in _norm(title) for t in config.TARGET_TRIMS)
+
+
+def target_label(o: Offer, details: dict | None) -> str | None:
+    """Etykieta poszukiwanej wersji, np. "EXECUTIVE 4x4" ("EXECUTIVE 4x4?" gdy napęd nieznany), albo None.
+
+    Wersja z details.trim lub tytułu (np. "EXECUTIVE_4X4", "Rezerwacja-… Executive 4x4"),
+    napęd z details.drive lub tytułu. Nieznany napęd też pasuje – lepiej sprawdzić niż przegapić.
+    """
+    details = details or {}
+    trim = next((t for t in sorted(config.TARGET_TRIMS)
+                 if t.lower() == _norm(details.get("trim")) or t.lower() in _norm(o.title)), None)
+    if not trim:
+        return None
+    if not config.TARGET_DRIVES:
+        return trim.upper()
+    drive = details.get("drive") or title_drive(o.title)
+    if drive is None:
+        return f"{trim.upper()} {'/'.join(sorted(config.TARGET_DRIVES))}?"
+    if drive.lower() not in {d.lower() for d in config.TARGET_DRIVES}:
+        return None
+    return f"{trim.upper()} {drive}"
+
+
+def markers(o: Offer, details: dict | None) -> str:
+    """Przedrostek tytułu powiadomienia: 🎯 poszukiwana wersja, potem ⭐ ulubiony salon."""
+    target = target_label(o, details)
+    return (f"🎯 {target} · " if target else "") + star(o)
+
+
+def is_light(details: dict | None) -> bool:
+    details = details or {}
+    return (details.get("upholstery_color") or upholstery_color(details.get("upholstery"), False)) == "jasna"
+
+
+def upholstery_note(details: dict, target: bool = False) -> str:
+    """Tapicerka do powiadomienia. Strona oferty zwykle podaje tylko materiał, bez koloru."""
+    material = (details.get("upholstery") or "").strip()
+    color = details.get("upholstery_color") or upholstery_color(material, near_interior=False)
+    if color == "jasna":
+        return "⚠️ JASNA tapicerka" + (f" ({material.lower()})" if material not in ("", "-") else "")
+    if material in ("", "-"):
+        return "tapicerka ciemna" if color else "tapicerka: nieznana – sprawdź"
+    note = f"tapicerka {material.lower()}"
+    if color:
+        return note + ", ciemna"
+    return note + (" (kolor nieznany – sprawdź zdjęcia)" if target else "")
+
+
+def light_suffix(details: dict | None) -> str:
+    return " · ⚠️ jasna tapicerka" if is_light(details) else ""
+
+
 class Context:
     """Dane pobierane leniwie, najwyżej raz na uruchomienie."""
 
     def __init__(self, session: requests.Session):
         self.session = session
         self._market: list[Offer] | None = None
+        self.market_error: Exception | None = None
 
     def market(self) -> list[Offer]:
         if self._market is None:
@@ -69,6 +129,7 @@ class Context:
                 print(f"Rynek: {len(self._market)} porównywalnych ofert RAV4 w Polsce")
             except Exception as e:
                 print(f"Nie udało się pobrać ofert rynkowych: {e!r}", file=sys.stderr)
+                self.market_error = e
                 self._market = []
         return self._market
 
@@ -86,12 +147,15 @@ def describe(o: Offer, details: dict, cmp: MarketComparison | None) -> str:
         f"{o.year} · {fmt_km(o.mileage_km)} · {o.fuel}" + (f" · {variant}" if variant else ""),
         o.title,
     ]
-    extras = [details.get("color"), details.get("upholstery") and f"tapicerka {details['upholstery'].lower()}"]
+    target = target_label(o, details)
+    extras = [details.get("color"), upholstery_note(details, target=bool(target))]
     extras += details.get("flags", [])
     if any(extras):
         lines.append(", ".join(x for x in extras if x))
     fav = favorite(o)
     lines.append(f"⭐ {o.dealer} – ulubiony salon (znajomy mechanik)" if fav else o.dealer)
+    if target:
+        lines.insert(0, f"🎯 Poszukiwana wersja: {target}")
     if cmp:
         lines.append(f"Rynek: mediana {fmt_price(cmp.median_price)} z {cmp.count} ofert "
                      f"({cmp.basis}) → {fmt_pct(cmp)}")
@@ -124,9 +188,11 @@ def check_used(ctx: Context, state: dict) -> None:
     stamp = now().isoformat(timespec="seconds")
 
     new_records = {}
+    details_by_id: dict[str, dict] = {}
     for o in offers:
         prev = known.get(o.id)
-        details = get_details(ctx, o, prev)
+        details = details_by_id[o.id] = get_details(ctx, o, prev)
+        target = target_label(o, details)
         history = list(prev.get("price_history", [])) if prev else []
         if not history and prev and prev.get("price"):
             history = [[prev.get("first_seen", stamp)[:10], prev["price"]]]
@@ -138,18 +204,20 @@ def check_used(ctx: Context, state: dict) -> None:
         elif not first_run and prev is None:
             cmp = ctx.compare(o, details)
             pct = f" ({fmt_pct(cmp)})" if cmp else ""
-            notify.send(f"{star(o)}Nowy RAV4: {fmt_price(o.price)}{pct}", describe(o, details, cmp),
-                        url=o.url, image=o.image, priority=5,
-                        tags=["star", "red_car"] if favorite(o) else None,
+            notify.send(f"{markers(o, details)}Nowy RAV4: {fmt_price(o.price)}{pct}{light_suffix(details)}",
+                        describe(o, details, cmp), url=o.url, image=o.image,
+                        priority=5 if target or favorite(o) else 4,
+                        tags=offer_tags(o, target, "red_car"),
                         extra_actions=[("Historia pojazdu", HISTORY_URL)] if details.get("vin") else None)
         elif (prev and config.NOTIFY_PRICE_DROPS and o.price and prev.get("price")
               and o.price < prev["price"]):
             cmp = ctx.compare(o, details)
             notify.send(
-                f"{star(o)}Obniżka RAV4: {fmt_price(prev['price'])} → {fmt_price(o.price)}",
+                f"{markers(o, details)}Obniżka RAV4: {fmt_price(prev['price'])} → {fmt_price(o.price)}"
+                f"{light_suffix(details)}",
                 describe(o, details, cmp), url=o.url, image=o.image,
-                priority=5 if favorite(o) else 4,
-                tags=["star", "chart_with_downwards_trend"] if favorite(o) else ["chart_with_downwards_trend"],
+                priority=5 if target else 4 if favorite(o) else 3,
+                tags=offer_tags(o, target, "chart_with_downwards_trend"),
             )
 
         new_records[o.id] = {
@@ -161,11 +229,11 @@ def check_used(ctx: Context, state: dict) -> None:
 
     if first_run:
         notify.send(f"Obserwuję RAV4 – obecnie {len(offers)} ofert",
-                    offer_lines(offers) or "Brak ofert spełniających kryteria.",
+                    offer_lines(offers, details_by_id) or "Brak ofert spełniających kryteria.",
                     url=listing_url(), priority=3)
     elif added_dealers:
         notify.send(f"Obserwuję {len(config.DEALERS)} salonów – {len(seeded)} ofert z nowych",
-                    offer_lines(seeded) or "Brak ofert spełniających kryteria w nowych salonach.",
+                    offer_lines(seeded, details_by_id) or "Brak ofert spełniających kryteria w nowych salonach.",
                     url=listing_url(), priority=3)
     state["dealers"] = sorted(config.DEALERS)
 
@@ -180,11 +248,17 @@ def check_used(ctx: Context, state: dict) -> None:
     state["offers"] = new_records
 
 
-def offer_lines(offers: list[Offer]) -> str:
-    """Lista ofert, ulubione salony na górze."""
-    ordered = sorted(offers, key=lambda o: (favorite(o) is None, o.price or 0))
-    return "\n".join(f"• {'⭐ ' if favorite(o) else ''}{o.year} {fmt_price(o.price)} – "
-                     f"{short_dealer(o.dealer)}" for o in ordered)
+def offer_tags(o: Offer, target: str | None, base: str) -> list[str]:
+    return (["dart"] if target else []) + (["star"] if favorite(o) else []) + [base]
+
+
+def offer_lines(offers: list[Offer], details: dict[str, dict] | None = None) -> str:
+    """Lista ofert: poszukiwana wersja, potem ulubione salony na górze."""
+    details = details or {}
+    target = {o.id: target_label(o, details.get(o.id)) for o in offers}
+    ordered = sorted(offers, key=lambda o: (target[o.id] is None, favorite(o) is None, o.price or 0))
+    return "\n".join(f"• {'🎯 ' if target[o.id] else ''}{'⭐ ' if favorite(o) else ''}{o.year} "
+                     f"{fmt_price(o.price)} – {short_dealer(o.dealer)}" for o in ordered)
 
 
 def days_listed(rec: dict) -> int | None:
@@ -199,9 +273,13 @@ def build_summary(ctx: Context, state: dict) -> str:
     for rec in state.get("offers", {}).values():
         o = offer_from_record(rec)
         rows.append((ctx.compare(o, rec.get("details")), rec, o))
-    rows.sort(key=lambda r: r[0].pct if r[0] else 999)
+    # poszukiwana wersja na górze, potem od najlepszej względem rynku
+    rows.sort(key=lambda r: (target_label(r[2], r[1].get("details")) is None, r[0].pct if r[0] else 999))
 
-    lines = [f"Obserwowane oferty ({len(rows)}), od najlepszej względem rynku:"]
+    # dziennik krajowy na początku: ntfy ucina długie wiadomości (~3,9 KB)
+    lines = national_summary()
+    lines.append(f"Obserwowane oferty ({len(rows)}), 🎯 poszukiwana wersja na górze, dalej od najlepszej "
+                 "względem rynku:")
     for cmp, rec, o in rows:
         d = rec.get("details", {})
         variant = " ".join(x for x in (d.get("trim"), d.get("drive")) if x)
@@ -212,7 +290,10 @@ def build_summary(ctx: Context, state: dict) -> str:
                  str(o.year), fmt_km(o.mileage_km), variant, short_dealer(o.dealer),
                  f"{days} dni" if days is not None else "",
                  f"↓{drops}× od {fmt_price(hist[0][1])}" if drops else ""]
-        lines.append("• " + ("⭐ " if favorite(o) else "") + " · ".join(p for p in parts if p))
+        if target_label(o, d):
+            parts.append(upholstery_note(d, target=True))
+        lines.append("• " + ("🎯 " if target_label(o, d) else "") + ("⭐ " if favorite(o) else "")
+                     + " · ".join(p for p in parts if p))
         lines.append(f"  {o.url}")
 
     since = state.get("last_summary_at", "")
@@ -226,6 +307,85 @@ def build_summary(ctx: Context, state: dict) -> str:
     if new_price:
         lines.append(f"\nNowy RAV4 (cennik toyota.pl): od {fmt_price(new_price)}")
     return "\n".join(lines)
+
+
+def _dt(stamp: str) -> datetime:
+    return datetime.fromisoformat(stamp).astimezone(TZ)
+
+
+def target_name() -> str:
+    return " ".join(sorted(config.TARGET_TRIMS)) + (" " + "/".join(sorted(config.TARGET_DRIVES))
+                                                   if config.TARGET_DRIVES else "")
+
+
+def check_national(ctx: Context, state: dict) -> None:
+    """Dziennik ofert w poszukiwanej wersji z całej Polski (rynek z pewneauto.pl).
+
+    Plik NATIONAL_LOG_FILE: {"since", "scanned_at", "offers": {id: wpis}, "skipped": {id: last_seen}}.
+    Wpis: first_seen, last_seen, first_price, price, year, km, dealer, drive, title, url;
+    "seeded" = był już na stronie przy pierwszym skanie (nie wiadomo, kiedy się pojawił).
+    "skipped" = oferty z wersją w tytule, ale innym napędem (szczegóły pobrane raz).
+    """
+    log = load_state(config.NATIONAL_LOG_FILE)
+    t = now()
+    last = log.get("scanned_at")
+    # rynek skanujemy co NATIONAL_SCAN_HOURS, chyba że i tak został pobrany w tym uruchomieniu
+    if ctx._market is None and last and t - _dt(last) < timedelta(hours=config.NATIONAL_SCAN_HOURS):
+        return
+    market = ctx.market()
+    if ctx.market_error:
+        raise ctx.market_error
+    stamp = t.isoformat(timespec="seconds")
+    first_scan = "scanned_at" not in log
+    log.setdefault("since", stamp)
+    entries: dict = log.setdefault("offers", {})
+    skipped: dict = log.setdefault("skipped", {})
+    for o in market:
+        rec = entries.get(o.id)
+        if rec is None:
+            if not title_has_target_trim(o.title):
+                continue
+            if o.id in skipped:
+                skipped[o.id] = stamp
+                continue
+            # napęd z tytułu; gdy go brak – ze strony oferty (jedno zapytanie na nową ofertę)
+            details = {} if title_drive(o.title) else get_details(ctx, o, None)
+            if not target_label(o, details):
+                skipped[o.id] = stamp
+                continue
+            rec = entries[o.id] = {"first_seen": stamp, "first_price": o.price,
+                                   "drive": details.get("drive") or title_drive(o.title)}
+            if first_scan:
+                rec["seeded"] = True
+        rec.update(last_seen=stamp, price=o.price, year=o.year, km=o.mileage_km,
+                   dealer=o.dealer, title=o.title, url=o.url)
+    cutoff = t - timedelta(days=config.NATIONAL_LOG_KEEP_DAYS)
+    log["offers"] = {k: r for k, r in entries.items() if _dt(r["last_seen"]) >= cutoff}
+    log["skipped"] = {k: s for k, s in skipped.items() if _dt(s) >= cutoff}
+    log["scanned_at"] = stamp
+    save_state(config.NATIONAL_LOG_FILE, log)
+    current = sum(r["last_seen"] == stamp for r in log["offers"].values())
+    print(f"Dziennik krajowy: {current} ofert {target_name()} teraz, {len(log['offers'])} w dzienniku")
+
+
+def national_summary() -> list[str]:
+    """Statystyka z dziennika krajowego do podsumowania tygodnia."""
+    log = load_state(config.NATIONAL_LOG_FILE)
+    if not log.get("scanned_at"):
+        return []
+    scanned, t = log["scanned_at"], now()
+    entries = list(log.get("offers", {}).values())
+    current = [r for r in entries if r["last_seen"] == scanned]
+    fresh = [r for r in entries if not r.get("seeded")]
+    new_in = lambda days: sum(t - _dt(r["first_seen"]) <= timedelta(days=days) for r in fresh)
+    gone_days = [(_dt(r["last_seen"]) - _dt(r["first_seen"])).days for r in fresh if r["last_seen"] != scanned]
+    lines = [f"🎯 {target_name()} w całej Polsce (dziennik od {log['since'][:10]}):",
+             f"teraz {len(current)} ofert; nowe: {new_in(7)} w 7 dni, {new_in(30)} w 30 dni"]
+    if gone_days:
+        lines.append(f"zniknęło {len(gone_days)}, mediana {median(gone_days):g} dni na stronie")
+    lines += [f"• {r.get('year')} {fmt_price(r.get('price'))} · {fmt_km(r.get('km'))} – {r.get('dealer') or '?'}"
+              for r in sorted(current, key=lambda r: r.get("price") or 0)[:8]]
+    return lines + [""]
 
 
 def maybe_send_summary(ctx: Context, state: dict) -> None:
@@ -279,7 +439,7 @@ def main() -> int:
     persistent = []
     with RetrySession() as session:
         ctx = Context(session)
-        for check in (check_used, check_new_price, maybe_send_summary):
+        for check in (check_used, check_national, check_new_price, maybe_send_summary):
             name = check.__name__
             try:
                 check(ctx, state)
