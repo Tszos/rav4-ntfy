@@ -27,7 +27,7 @@ Powiadomienia na telefon o:
    względem rynku (🎯 poszukiwana wersja na górze), z liczbą dni na stronie, historią obniżek oraz
    listą aut, które zniknęły (sprzedane/zdjęte). Na początku statystyka z dziennika krajowego (niżej). Ręcznie: **Actions → RAV4 watch → Run workflow → „Wyślij teraz podsumowanie”**.
 
-Skrypt uruchamia się co godzinę w GitHub Actions i zapisuje znane oferty w `state.json`.
+Skrypt uruchamia się co godzinę w GitHub Actions (wyzwalany z cron-job.org, patrz niżej) i zapisuje znane oferty w `state.json`.
 
 **Dziennik krajowy** (`national_log.json`): co najmniej co 6 godzin skrypt przegląda wszystkie
 hybrydowe RAV4 od 2023 w programie Toyota Pewne Auto w całej Polsce i zapisuje każdą ofertę
@@ -55,6 +55,33 @@ z priorytetem 4 (niższym niż 5 dla takiej oferty w Warszawie). Przychodzi z op
    aktualnych ofert; kolejne – tylko nowości.
 
 Opcjonalnie zamiast/obok ntfy: Telegram – sekrety `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`.
+
+## Niezawodne uruchamianie co godzinę (cron-job.org)
+
+Wbudowany harmonogram GitHuba (`schedule`) jest „best effort”: przy obciążeniu pomija większość
+uruchomień (w praktyce 2–3 razy na dobę zamiast 24). Dlatego workflow co godzinę wyzwala darmowa
+usługa w chmurze [cron-job.org](https://cron-job.org) przez API (`workflow_dispatch`). Komputer nie musi
+być włączony. Cron GitHuba zostaje jako zapas; `concurrency` pilnuje, żeby dwa runy nie szły naraz.
+
+1. **Token GitHuba**: GitHub → **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**.
+   - Repository access: **Only select repositories → rav4-ntfy**
+   - Permissions → Repository permissions → **Actions: Read and write** (nic więcej)
+   - Ustaw datę wygaśnięcia i zapisz ją sobie w kalendarzu: po wygaśnięciu trzeba wkleić nowy token.
+2. **cron-job.org**: załóż konto → **Create cronjob**:
+   - URL: `https://api.github.com/repos/Tszos/rav4-ntfy/actions/workflows/watch.yml/dispatches`
+   - Harmonogram: co godzinę, np. o minucie 17
+   - Zakładka **Advanced**: metoda **POST**, nagłówki
+     - `Authorization: Bearer <token z kroku 1>`
+     - `Accept: application/vnd.github+json`
+     - `X-GitHub-Api-Version: 2022-11-28`
+     - `Content-Type: application/json`
+   - Request body: `{"ref":"master"}`
+   - Włącz powiadomienia e-mail o błędach.
+3. Kliknij **Test run**: poprawna odpowiedź to **204 No Content**, a w **Actions** pojawia się nowy run
+   „RAV4 watch” (zdarzenie `workflow_dispatch`). 401/403 = zły token lub brak uprawnienia Actions.
+
+Token nie trafia do repozytorium (repo jest publiczne) – jest tylko w cron-job.org.
 
 ## Zmiana kryteriów
 
