@@ -715,11 +715,15 @@
       "id": "428341",
       "image": "https://panel.pewneauto.pl/media/thumbnails/cf/cff14a50c26bfe6bebf23bc274b89bf6__10555916.jpg",
       "mileage_km": 12869,
-      "price": 161900,
+      "price": 158900,
       "price_history": [
         [
           "2026-11-22",
           161900
+        ],
+        [
+          "2026-12-09",
+          158900
         ]
       ],
       "station_id": 315,
@@ -859,11 +863,15 @@
       "id": "429828",
       "image": "https://panel.pewneauto.pl/media/thumbnails/c9/c9ef64353f7bfaea678570ca1f7fd269__10788538.jpg",
       "mileage_km": 27709,
-      "price": 144900,
+      "price": 142900,
       "price_history": [
         [
           "2026-11-22",
           144900
+        ],
+        [
+          "2026-12-09",
+          142900
         ]
       ],
       "station_id": 180,
@@ -1306,6 +1314,40 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/447330",
       "year": 2025
     },
+    "448327": {
+      "dealer": "Toyota Warszawa Marki",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "18-10-2023",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WI471NH",
+        "power": "177 KM",
+        "trim": "Comfort+Style",
+        "upholstery": "Materiałowa",
+        "vin": "JTMR63FV30D107238"
+      },
+      "first_seen": "2026-12-09T21:38:14+01:00",
+      "fuel": "Hybryda",
+      "id": "448327",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/83/83c140792cabca2cfe41b425956d10a2__11287898.jpg",
+      "mileage_km": 46317,
+      "price": 146900,
+      "price_history": [
+        [
+          "2026-12-09",
+          146900
+        ]
+      ],
+      "station_id": 188,
+      "title": "COMFORT+STYLE 4x4 2,5 Hybrid 218 KM.Salon Polska.Faktura Vat.23%.",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/448327",
+      "year": 2023
+    },
     "448877": {
       "dealer": "Toyota Chodzeń Piaseczno",
       "details": {
@@ -1338,6 +1380,40 @@
       "station_id": 183,
       "title": "2.5 Hybrid  4x2 Comfort + Style 218KM FV23% Gwarancja",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/448877",
+      "year": 2023
+    },
+    "448978": {
+      "dealer": "Toyota Warszawa Żerań",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "24-08-2023",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WI194NF",
+        "power": "177 KM",
+        "trim": "Comfort+Style",
+        "upholstery": "Materiałowa",
+        "vin": "JTMR63FV10D095929"
+      },
+      "first_seen": "2026-12-09T21:38:14+01:00",
+      "fuel": "Hybryda",
+      "id": "448978",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/45/45f126ed163cd41454f766a2601819f9__11292832.jpeg",
+      "mileage_km": 63324,
+      "price": 145500,
+      "price_history": [
+        [
+          "2026-12-09",
+          145500
+        ]
+      ],
+      "station_id": 186,
+      "title": "COMFORT_4x4|Style 2,5 Hybrid 218 KM | Salon Polska | Faktura VAT 23% |",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/448978",
       "year": 2023
     },
     "450683": {
@@ -1395,7 +1471,7 @@
       "first_seen": "2026-12-07T23:53:53+01:00",
       "fuel": "Hybryda Plug-in",
       "id": "450984",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/57/575ca763bdda8ef85b190dbb737955bf__11262039.jpg",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/78/7857d7d1f051691da04981cebe7eb358__11288757.jpg",
       "mileage_km": 55478,
       "price": 194500,
       "price_history": [
@@ -1475,6 +1551,40 @@
       "station_id": 229,
       "title": "RAV-4 2.5 Hybrid GR Sport 4x4 PHEV 306KM SalonPL FV23% Gwarancja !",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/451597",
+      "year": 2025
+    },
+    "453342": {
+      "dealer": "Toyota Józefów",
+      "details": {
+        "color": "Niebieski",
+        "drive": "4x4",
+        "first_registration": "10-07-2025",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WE9HH18",
+        "power": "306 KM",
+        "trim": "GR Sport",
+        "upholstery": "Półskórzana",
+        "vin": "JTMGBRFV20D260165"
+      },
+      "first_seen": "2026-12-09T21:38:14+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "453342",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/f9/f9123fd764e973c33739622f612caf0c__11285258.jpg",
+      "mileage_km": 18394,
+      "price": 199900,
+      "price_history": [
+        [
+          "2026-12-09",
+          199900
+        ]
+      ],
+      "station_id": 229,
+      "title": "2.5 Plug-In Hybrid GR Sport 4x4 Dealer Toyoty Jak nowy Gwarancja v23%",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/453342",
       "year": 2025
     }
   },
