@@ -1553,6 +1553,40 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/451150",
       "year": 2023
     },
+    "451531": {
+      "dealer": "Toyota Warszawa Żerań",
+      "details": {
+        "color": "Czarny",
+        "drive": "4x4",
+        "first_registration": "24-04-2024",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "PY93590",
+        "power": "177 KM",
+        "trim": "Executive",
+        "upholstery": "Skórzana",
+        "vin": "JTMD63FV40D131185"
+      },
+      "first_seen": "2026-12-10T16:01:37+01:00",
+      "fuel": "Hybryda",
+      "id": "451531",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/10/1085bf312ddac193a139f8ddd677b2b8__11303181.jpeg",
+      "mileage_km": 34083,
+      "price": 174999,
+      "price_history": [
+        [
+          "2026-12-10",
+          174999
+        ]
+      ],
+      "station_id": 186,
+      "title": "EXECUTIVE_4X4 2,5 Hybrid 222 KM | Salon Polska | Faktura VAT 23% |",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/451531",
+      "year": 2024
+    },
     "451597": {
       "dealer": "Toyota Józefów",
       "details": {
