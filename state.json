@@ -1654,6 +1654,39 @@
       "title": "2.5 Plug-In Hybrid GR Sport 4x4 Dealer Toyoty Jak nowy Gwarancja v23%",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/453342",
       "year": 2025
+    },
+    "453960": {
+      "dealer": "Toyota Warszawa Bielany",
+      "details": {
+        "color": "Czerwony",
+        "drive": "4x4",
+        "first_registration": "-",
+        "flags": [
+          "FV 23%"
+        ],
+        "origin": "-",
+        "plate": "-",
+        "power": "194 KM",
+        "trim": "GR Sport",
+        "upholstery": "-",
+        "vin": "JTM5CAAV90D015179"
+      },
+      "first_seen": "2026-12-10T17:01:44+01:00",
+      "fuel": "Hybryda",
+      "id": "453960",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/b5/b533697711fccec13d4133ccb1f1e66c__11305566.png",
+      "mileage_km": 5,
+      "price": 228800,
+      "price_history": [
+        [
+          "2026-12-10",
+          228800
+        ]
+      ],
+      "station_id": 184,
+      "title": "TOYOTA RAV4 GR SPORT 2026 | AWD-i 4x4 | HYBRYDA | FV 23% | OD RĘKI",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/453960",
+      "year": 2026
     }
   },
   "removed": [
