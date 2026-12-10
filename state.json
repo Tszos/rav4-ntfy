@@ -1384,6 +1384,41 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/448327",
       "year": 2023
     },
+    "448373": {
+      "dealer": "Toyota Warszawa Bielany",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "09-10-2023",
+        "flags": [
+          "1. właściciel",
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "DW1WL85",
+        "power": "222 KM",
+        "trim": "Executive",
+        "upholstery": "Skórzana",
+        "vin": "JTMD63FV40D097975"
+      },
+      "first_seen": "2026-12-10T10:01:28+01:00",
+      "fuel": "Hybryda",
+      "id": "448373",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/63/63a06ffa68936e13fd3eb2195c078052__11192865.png",
+      "mileage_km": 124889,
+      "price": 154900,
+      "price_history": [
+        [
+          "2026-12-10",
+          154900
+        ]
+      ],
+      "station_id": 184,
+      "title": "2.5 Hybrid Executive 4x4 | Skyview/fv23%/gwarancja",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/448373",
+      "year": 2023
+    },
     "448877": {
       "dealer": "Toyota Chodzeń Piaseczno",
       "details": {
