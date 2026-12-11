@@ -420,7 +420,7 @@
       "id": "412093",
       "image": "https://panel.pewneauto.pl/media/thumbnails/f2/f2eb8fd833ad655801f2fb6ef428ddc3__9858212.jpg",
       "mileage_km": 17773,
-      "price": 199900,
+      "price": 194900,
       "price_history": [
         [
           "2026-11-22",
@@ -429,6 +429,10 @@
         [
           "2026-12-02",
           199900
+        ],
+        [
+          "2026-12-11",
+          194900
         ]
       ],
       "station_id": 380,
@@ -1609,11 +1613,15 @@
       "id": "451597",
       "image": "https://panel.pewneauto.pl/media/thumbnails/88/88988bc61086343156c1450162511f90__11240401.jpg",
       "mileage_km": 17841,
-      "price": 202900,
+      "price": 197900,
       "price_history": [
         [
           "2026-12-03",
           202900
+        ],
+        [
+          "2026-12-11",
+          197900
         ]
       ],
       "station_id": 229,
