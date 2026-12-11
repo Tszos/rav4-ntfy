@@ -48,7 +48,7 @@
         "id": "444076",
         "image": "https://panel.pewneauto.pl/media/thumbnails/cb/cbefa59207d3d2e14e172376ce48ecad__11077265.jpg",
         "mileage_km": 142970,
-        "price": 199800,
+        "price": 195800,
         "station_id": null,
         "title": "2.5 Hybrid Prestige 248 KM, Salon PL, ASO, Gwarancja, FV23%",
         "url": "https://pewneauto.pl/oferta/toyota-highlander/444076",
@@ -1661,6 +1661,39 @@
       "station_id": 229,
       "title": "2.5 Plug-In Hybrid GR Sport 4x4 Dealer Toyoty Jak nowy Gwarancja v23%",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/453342",
+      "year": 2025
+    },
+    "454346": {
+      "dealer": "Toyota Warszawa Czerniakowska",
+      "details": {
+        "color": "Biały",
+        "drive": "4x4",
+        "first_registration": "27-11-2025",
+        "flags": [
+          "salon PL"
+        ],
+        "origin": "Polska",
+        "plate": "WE7NR06",
+        "power": "306 KM",
+        "trim": "Selection",
+        "upholstery": "-",
+        "vin": "JTMGBRFV30D285284"
+      },
+      "first_seen": "2026-12-11T17:01:24+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "454346",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/3c/3c815c93a0175b48bfd483d921000af1__11316931.jpg",
+      "mileage_km": 35999,
+      "price": 199000,
+      "price_history": [
+        [
+          "2026-12-11",
+          199000
+        ]
+      ],
+      "station_id": 187,
+      "title": "2.5 Plug-In Hybrid 306KM Selection 4x4/ Kamery 360 stopni",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/454346",
       "year": 2025
     }
   },
