@@ -1282,41 +1282,6 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/442529",
       "year": 2023
     },
-    "447330": {
-      "dealer": "Toyota Warszawa Okęcie",
-      "details": {
-        "color": "Szary",
-        "drive": "4x4",
-        "first_registration": "19-08-2025",
-        "flags": [
-          "bezwypadkowy",
-          "salon PL",
-          "FV 23%"
-        ],
-        "origin": "Polska",
-        "plate": "WE2JX38",
-        "power": "306 KM",
-        "trim": "Style",
-        "upholstery": "-",
-        "vin": "JTMGBRFV60D263487"
-      },
-      "first_seen": "2026-12-01T20:20:23+01:00",
-      "fuel": "Hybryda Plug-in",
-      "id": "447330",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/02/02ed9af73845aecb6f95d2894b9d60d8__11209156.jpg",
-      "mileage_km": 10745,
-      "price": 209900,
-      "price_history": [
-        [
-          "2026-12-01",
-          209900
-        ]
-      ],
-      "station_id": 180,
-      "title": "Toyota RAV4 2.5 Plug-In Hybrid Style 4x4 Dynamic Force 306 KM VAT 23%",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/447330",
-      "year": 2025
-    },
     "448327": {
       "dealer": "Toyota Warszawa Marki",
       "details": {
@@ -1877,6 +1842,15 @@
       "removed_at": "2026-12-10T19:01:31+01:00",
       "title": "TOYOTA RAV4 GR SPORT 2026 | AWD-i 4x4 | HYBRYDA | FV 23% | OD RĘKI",
       "year": 2026
+    },
+    {
+      "dealer": "Toyota Warszawa Okęcie",
+      "first_seen": "2026-12-01T20:20:23+01:00",
+      "id": "447330",
+      "price": 209900,
+      "removed_at": "2026-12-12T12:01:26+01:00",
+      "title": "Toyota RAV4 2.5 Plug-In Hybrid Style 4x4 Dynamic Force 306 KM VAT 23%",
+      "year": 2025
     }
   ]
 }
