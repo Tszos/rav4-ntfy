@@ -1,7 +1,7 @@
 {
   "check_failures": {
-    "check_national": 2,
-    "check_used": 2
+    "check_national": 3,
+    "check_used": 3
   },
   "dealers": [
     10,
