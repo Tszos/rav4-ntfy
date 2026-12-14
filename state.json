@@ -1666,6 +1666,40 @@
       "title": "2.5 Plug-In Hybrid 306KM Selection 4x4",
       "url": "https://pewneauto.pl/oferta/toyota-rav4/454346",
       "year": 2025
+    },
+    "454719": {
+      "dealer": "Toyota Józefów",
+      "details": {
+        "color": "Szary",
+        "drive": "4x4",
+        "first_registration": "13-08-2025",
+        "flags": [
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WE2JM69",
+        "power": "306 KM",
+        "trim": "GR Sport",
+        "upholstery": "-",
+        "vin": "JTMGBRFV00D262089"
+      },
+      "first_seen": "2026-12-14T17:01:37+01:00",
+      "fuel": "Hybryda Plug-in",
+      "id": "454719",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/8f/8fd059f39e25a99ab1fbaf854c19b32e__11328922.jpg",
+      "mileage_km": 26382,
+      "price": 194900,
+      "price_history": [
+        [
+          "2026-12-14",
+          194900
+        ]
+      ],
+      "station_id": 229,
+      "title": "Toyota Rav4 2.5 HSD 306KM eCVT GR Sport  Plug In 4X4 FVat23 SalonPL",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/454719",
+      "year": 2025
     }
   },
   "removed": [
