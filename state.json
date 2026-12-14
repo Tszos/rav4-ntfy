@@ -86,7 +86,7 @@
       "id": "318690",
       "image": "https://panel.pewneauto.pl/media/thumbnails/93/939bcae607a529e391a91da8927db5e4__10064993.jpg",
       "mileage_km": 122449,
-      "price": 132900,
+      "price": 131900,
       "price_history": [
         [
           "2026-11-22",
@@ -95,6 +95,10 @@
         [
           "2026-11-26",
           132900
+        ],
+        [
+          "2026-12-14",
+          131900
         ]
       ],
       "station_id": 180,
@@ -1522,40 +1526,6 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/451150",
       "year": 2023
     },
-    "451531": {
-      "dealer": "Toyota Warszawa Żerań",
-      "details": {
-        "color": "Czarny",
-        "drive": "4x4",
-        "first_registration": "24-04-2024",
-        "flags": [
-          "salon PL",
-          "FV 23%"
-        ],
-        "origin": "Polska",
-        "plate": "PY93590",
-        "power": "177 KM",
-        "trim": "Executive",
-        "upholstery": "Skórzana",
-        "vin": "JTMD63FV40D131185"
-      },
-      "first_seen": "2026-12-10T16:01:37+01:00",
-      "fuel": "Hybryda",
-      "id": "451531",
-      "image": "https://panel.pewneauto.pl/media/thumbnails/10/1085bf312ddac193a139f8ddd677b2b8__11303181.jpeg",
-      "mileage_km": 34083,
-      "price": 174999,
-      "price_history": [
-        [
-          "2026-12-10",
-          174999
-        ]
-      ],
-      "station_id": 186,
-      "title": "EXECUTIVE_4X4 2,5 Hybrid 222 KM | Salon Polska | Faktura VAT 23% |",
-      "url": "https://pewneauto.pl/oferta/toyota-rav4/451531",
-      "year": 2024
-    },
     "451597": {
       "dealer": "Toyota Józefów",
       "details": {
@@ -1887,6 +1857,15 @@
       "removed_at": "2026-12-12T12:01:26+01:00",
       "title": "Toyota RAV4 2.5 Plug-In Hybrid Style 4x4 Dynamic Force 306 KM VAT 23%",
       "year": 2025
+    },
+    {
+      "dealer": "Toyota Warszawa Żerań",
+      "first_seen": "2026-12-10T16:01:37+01:00",
+      "id": "451531",
+      "price": 174999,
+      "removed_at": "2026-12-14T15:01:33+01:00",
+      "title": "EXECUTIVE_4X4 2,5 Hybrid 222 KM | Salon Polska | Faktura VAT 23% |",
+      "year": 2024
     }
   ]
 }
