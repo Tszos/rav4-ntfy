@@ -1594,6 +1594,42 @@
       "url": "https://pewneauto.pl/oferta/toyota-rav4/451597",
       "year": 2025
     },
+    "452240": {
+      "dealer": "Toyota Warszawa Bielany",
+      "details": {
+        "color": "Srebrny",
+        "drive": "4x2",
+        "first_registration": "19-10-2023",
+        "flags": [
+          "bezwypadkowy",
+          "1. właściciel",
+          "salon PL",
+          "FV 23%"
+        ],
+        "origin": "Polska",
+        "plate": "WD0984T",
+        "power": "177 KM",
+        "trim": "Comfort+Style",
+        "upholstery": "-",
+        "vin": "JTMW53FV70D043128"
+      },
+      "first_seen": "2026-12-14T11:01:27+01:00",
+      "fuel": "Hybryda",
+      "id": "452240",
+      "image": "https://panel.pewneauto.pl/media/thumbnails/6c/6ca34e54bc4620853b869be61ce81fe9__11323416.png",
+      "mileage_km": 98311,
+      "price": 139900,
+      "price_history": [
+        [
+          "2026-12-14",
+          139900
+        ]
+      ],
+      "station_id": 184,
+      "title": "2.5 Hybrid Comfort + Style 4x2 FV23% / serwis aso / gwarancja",
+      "url": "https://pewneauto.pl/oferta/toyota-rav4/452240",
+      "year": 2023
+    },
     "453342": {
       "dealer": "Toyota Józefów",
       "details": {
